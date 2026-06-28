@@ -175,3 +175,53 @@
     });
   }
 })();
+
+/* Instalação do app — botão de um toque (Chrome/Android) e dica para iPhone */
+(function () {
+  "use strict";
+
+  var deferred = null;
+
+  function inStandalone() {
+    return (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true;
+  }
+  if (inStandalone()) return; // já está instalado/rodando como app
+
+  function bar() {
+    var el = document.getElementById("jf-install");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "jf-install";
+      el.className = "install-bar";
+      el.setAttribute("hidden", "");
+      document.body.appendChild(el);
+    }
+    return el;
+  }
+  function hide() {
+    var el = document.getElementById("jf-install");
+    if (el) el.setAttribute("hidden", "");
+  }
+
+  window.addEventListener("beforeinstallprompt", function (e) {
+    e.preventDefault();
+    deferred = e;
+    var el = bar();
+    el.innerHTML = '<button class="btn btn-primary install-btn" id="jf-install-btn"><span aria-hidden="true">📲</span> Instalar aplicativo</button>';
+    el.removeAttribute("hidden");
+    document.getElementById("jf-install-btn").addEventListener("click", function () {
+      if (!deferred) return;
+      deferred.prompt();
+      deferred.userChoice.then(function () { deferred = null; hide(); });
+    });
+  });
+
+  window.addEventListener("appinstalled", function () { deferred = null; hide(); });
+
+  // iPhone (Safari) não dispara o evento acima — mostramos uma instrução gentil
+  if (/iphone|ipad|ipod/i.test(navigator.userAgent || "")) {
+    var el = bar();
+    el.innerHTML = '<p class="install-hint">Para instalar no iPhone: toque em <b>Compartilhar</b> e depois em <b>“Adicionar à Tela de Início”</b>.</p>';
+    el.removeAttribute("hidden");
+  }
+})();

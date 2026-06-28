@@ -1,4 +1,4 @@
-var CACHE = "jornada-de-fe-v2";
+var CACHE = "jornada-de-fe-v3";
 var ASSETS = [
   "./",
   "./index.html",

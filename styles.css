@@ -137,3 +137,20 @@ body {
 .end p { font-size: 16px; line-height: 1.75; margin: 0 0 16px; }
 
 .footer-note { text-align: center; color: var(--muted); font-size: 12px; padding: 24px 20px 32px; }
+
+/* Botão / dica de instalação */
+.install-bar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+  display: flex; justify-content: center;
+  padding: 14px 16px calc(env(safe-area-inset-bottom) + 14px);
+  background: linear-gradient(to top, var(--bg) 72%, rgba(0,0,0,0));
+  pointer-events: none;
+}
+.install-bar[hidden] { display: none; }
+.install-bar > * { pointer-events: auto; width: 100%; max-width: 360px; }
+.install-btn { box-shadow: 0 6px 22px rgba(0,0,0,.18); }
+.install-hint {
+  margin: 0; font-size: 13px; line-height: 1.5; text-align: center; color: var(--muted);
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px;
+}
+.install-hint b { color: var(--text); font-weight: 600; }
