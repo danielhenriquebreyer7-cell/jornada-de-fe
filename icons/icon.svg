@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="512" height="512" role="img" aria-label="Jornada de Fé">
+  <rect width="100" height="100" rx="24" fill="#2f3a6b"/>
+  <circle cx="50" cy="37" r="13" fill="#3b4884"/>
+  <path d="M36 84 C45 66 47 58 49 47 L51 47 C53 58 55 66 64 84 Z" fill="#ead9a6"/>
+  <rect x="47.6" y="24" width="4.8" height="27" rx="1.4" fill="#e8c45f"/>
+  <rect x="42" y="31" width="16" height="4.6" rx="1.4" fill="#e8c45f"/>
+</svg>
