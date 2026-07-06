@@ -1,10 +1,11 @@
-var CACHE = "jornada-de-fe-v3";
+var CACHE = "jornada-de-fe-v4";
 var ASSETS = [
   "./",
   "./index.html",
   "./styles.css",
   "./app.js",
   "./data/capsulas.js",
+  "./data/crescimento.js",
   "./manifest.webmanifest",
   "./icons/icon.svg",
   "./icons/icon-192.png",

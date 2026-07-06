@@ -13,7 +13,7 @@
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme]) {
     --bg: #14161b;
     --surface: #1d2027;
     --surface-2: #23262e;
@@ -25,6 +25,18 @@
     --border: #2c2f37;
     --gold: #d6b25e;
   }
+}
+:root[data-theme="dark"] {
+  --bg: #14161b;
+  --surface: #1d2027;
+  --surface-2: #23262e;
+  --text: #e9e7e1;
+  --muted: #a09c92;
+  --accent: #9db0ee;
+  --accent-deep: #b8c5f3;
+  --accent-soft: #232a3d;
+  --border: #2c2f37;
+  --gold: #d6b25e;
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
@@ -74,7 +86,8 @@ body {
   font-family: var(--sans); font-size: 15px; font-weight: 600; padding: 13px 16px;
 }
 .btn-primary { background: var(--accent); color: #fff; }
-@media (prefers-color-scheme: dark) { .btn-primary { color: #14161b; } }
+@media (prefers-color-scheme: dark) { :root:not([data-theme]) .btn-primary { color: #14161b; } }
+:root[data-theme="dark"] .btn-primary { color: #14161b; }
 .btn-ghost { background: transparent; color: var(--text); border: 1px solid var(--border); }
 .btn + .btn { margin-top: 10px; }
 
@@ -98,7 +111,8 @@ body {
   display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600;
 }
 .cap-num.done { background: var(--accent); color: #fff; }
-@media (prefers-color-scheme: dark) { .cap-num.done { color: #14161b; } }
+@media (prefers-color-scheme: dark) { :root:not([data-theme]) .cap-num.done { color: #14161b; } }
+:root[data-theme="dark"] .cap-num.done { color: #14161b; }
 .cap-row .title { flex: 1; font-size: 14.5px; line-height: 1.4; }
 .cap-row .chev { color: var(--muted); font-size: 18px; }
 .cap-row.locked { opacity: .55; cursor: default; }
@@ -154,3 +168,53 @@ body {
   background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px;
 }
 .install-hint b { color: var(--text); font-weight: 600; }
+
+/* ---------- Escolha sua jornada ---------- */
+.home-header { position: relative; }
+.theme-toggle {
+  position: absolute; top: calc(env(safe-area-inset-top) + 18px); right: 16px;
+  width: 38px; height: 38px; border-radius: 10px;
+  border: 1px solid var(--border); background: var(--surface);
+  color: var(--text); font-size: 17px; line-height: 1; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+}
+.theme-toggle:active { transform: scale(.96); }
+
+.nivel-sec { margin-top: 8px; }
+.nivel-nota { font-size: 12.5px; color: var(--muted); margin: -4px 2px 12px; line-height: 1.5; }
+
+/* Ícone dentro do selo */
+.trilha-badge svg { width: 24px; height: 24px; }
+.trilha-badge.sm { width: 38px; height: 38px; border-radius: 10px; margin-bottom: 10px; }
+.trilha-badge.sm svg { width: 20px; height: 20px; }
+
+/* Cartão de trilha (botão) */
+.trilha-card {
+  display: block; width: 100%; text-align: left; cursor: pointer;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 16px; color: var(--text); font-family: var(--sans);
+}
+.trilha-card:active { transform: scale(.99); }
+.trilha-card.wide { padding: 16px; }
+.trilha-card.wide .trilha-head { margin-bottom: 12px; }
+
+.jornada-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.trilha-card.small { padding: 14px; }
+.trilha-card.small .tc-title { font-size: 15px; font-weight: 600; line-height: 1.3; }
+.trilha-card.small .tc-sub { font-size: 11.5px; color: var(--muted); margin-top: 3px; line-height: 1.4; }
+
+/* ---------- Barra superior da jornada ---------- */
+.trilha-top {
+  position: sticky; top: 0; z-index: 5; background: var(--bg);
+  padding: calc(env(safe-area-inset-top) + 12px) 20px 12px;
+  border-bottom: 1px solid var(--border);
+}
+.trilha-top .back { font-size: 14px; }
+.tudo-feito { margin: 14px 0 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
+
+/* ---------- Listas ricas dentro da reflexão ---------- */
+.cap-list { margin: 0 0 18px; padding-left: 22px; }
+.cap-list li { font-size: 16px; line-height: 1.7; margin-bottom: 10px; }
+.cap-list li:last-child { margin-bottom: 0; }
+.cap-list b { font-weight: 600; }
+.reflexao i, .lead i, .cap-list i { font-style: italic; }

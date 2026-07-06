@@ -11,11 +11,18 @@
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Jornada de Fé" />
+  <script>
+    try {
+      var t = localStorage.getItem("jornada_theme");
+      if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+    } catch (e) {}
+  </script>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <main id="app" aria-live="polite"></main>
   <script src="data/capsulas.js"></script>
+  <script src="data/crescimento.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
